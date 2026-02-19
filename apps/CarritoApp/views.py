@@ -3420,3 +3420,17 @@ def presupuesto_whatsapp_pdf(request):
     response = HttpResponse(pdf_bytes, content_type="application/pdf")
     response["Content-Disposition"] = f'attachment; filename="presupuesto_{data.get("numero_factura","INV")}.pdf"'
     return response
+
+
+
+
+
+#----------------- Galeria del Carrusel ---------------------#
+from django.shortcuts import render
+from apps.CarritoApp.models import CarruselItem
+
+def historia(request):
+    carrusel_items = CarruselItem.objects.filter(activo=True).order_by("orden", "id")
+    return render(request, "nosotros.html", {   # ✅ porque está en /templates/nosotros.html
+        "carrusel_items": carrusel_items,
+    })
