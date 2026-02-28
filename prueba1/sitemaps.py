@@ -9,7 +9,6 @@ class StaticViewSitemap(Sitemap):
         return [
             "index",
             "tienda",
-            "formulario",
             "nosotros",
         ]
 
